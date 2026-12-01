@@ -1,0 +1,9 @@
+ /* body { */
+    /* font-family: 'Space Grotesk', system-ui, sans-serif;  */
+/* } */
+.font-mono-ui { 
+  font-family: 'Space Mono', ui-monospace, monospace; 
+}
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}

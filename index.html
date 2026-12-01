@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FloraDesk est une application web de gestion intelligente d'inventaire pour pépinières. Gérez vos stocks de plantes, suivez vos indicateurs et consultez la météo en temps réel.">
+    <meta name="author" content="FloraDesk">
+    <meta name="keywords" content="FloraDesk, pépinière, gestion de stock, inventaire, plantes, météo">
+
+    <title>FloraDesk | Gestion intelligente de pépinière</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+     <!-- <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="../js/main.js"></script>
+</head>
+<body class="bg-olive-400 text-slate-800 selection:bg-emerald-100 selection:text-emerald-900">
+<header class="sticky top-0 z-30 border-b border-stone-200 bg-olive-300/95 backdrop-blur flex justify-between items-center">
+   <!-- <header class="flex justify-between items-center mx-8 bg-olive-300 border-b border-stone-200"> -->
+    <div class="max-w-5x px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl"></span>
+        <h1 class="text-xl font-bold text-emerald-800">FloraDesk</h1>
+      </div>
+    </div>
+    <div>
+        <nav class="flex justify-end items-center gap-4">
+            <a href="">tableau de bord</a>
+            <a href="">meteo</a>
+            <a href="">inventaire</a>
+        </nav>
+    </div>
+   </header>
+   <main>
+    <section aria-labelledby="weather-heading" class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm mt-10">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-700"></span>
+            Météo en direct • Open-Meteo
+          </span>
+          <h2 id="weather-heading" class="mt-1 text-lg font-bold text-emerald-900">Conditions climatiques de la pépinière</h2>
+        </div>
+    <div class="grid grid-cols-3 gap-4">
+        <form id="weather-form" class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+
+            <div class="flex items-center gap-2">
+            <label for="weather-city-input" class="sr-only">Rechercher une autre ville</label>
+            <input
+              id="weather-city-input"
+              type="text"
+              placeholder="Saisir une ville..."
+              class="w-full rounded-xl border border-stone-300 bg-green-50 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 sm:w-48">
+            <button
+              type="submit"
+              class="rounded-xl bg-emerald-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-900 focus:ring-offset-2">Actualiser
+            </button>
+            </div>
+        </form>
+        <div class="flex items-center gap-3 bg-green-100 rounded-xl">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-200 text-amber-500 shadow-sm">
+        </div>
+          <div>
+            <p id="weather-city-name" class="text-sm font-semibold text-slate-500">Casablanca, Maroc</p>
+            <p id="weather-temp" class="text-3xl font-bold tracking-tight text-emerald-900">24°C</p>
+          </div>
+        </div>
+          <div class="rounded-xl border border-stone-100 bg-olive-100 p-3.5">
+            <p class="text-xs font-medium text-slate-500">Vitesse du vent</p>
+            <p id="weather-wind" class="mt-1 text-lg font-bold text-emerald-800">14 km/h</p>
+          </div>
+    </div>
+    </section>
+    <section aria-labelledby="kpi-heading" class="mt-10">
+        <div class="grid grid-cols-3 gap-4">
+        <article class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-slate-500">Références en stock</p> 
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"></span>
+        </div>
+        <p id="kpi-total-refs" class="mt-3 text-3xl font-bold text-emerald-900">4</p>
+        <p class="mt-1 text-xs text-slate-500">Espèces distinctes répertoriées</p>
+        </article>
+        <article class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-slate-500">Quantité globale</p>
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700"></span>
+        </div>
+        <p id="kpi-total-qty" class="mt-3 text-3xl font-bold text-emerald-900">68</p>
+        <p class="mt-1 text-xs text-slate-500">Unités disponibles en pépinière</p>
+        </article>
+        <article class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-slate-500">Valeur financière totale</p>
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700"></span>
+          </div>
+          <p id="kpi-total-value" class="mt-3 text-3xl font-bold text-emerald-900">5 490,00 DH</p>
+          <p class="mt-1 text-xs text-slate-500">Valorisation actuelle du stock</p>
+        </article>
+        </div>
+    </section>
+    <section aria-labelledby="inventory-heading" class="space-y-6 mt-10">
+      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-olive-300 p-4 shadow-sm lg:flex-row lg:items-center">
+        <div>
+          <h2 id="inventory-heading" class="text-lg font-bold text-emerald-900">Inventaire des plantes</h2>
+          <p class="text-xs text-slate-500">Recherchez, filtrez ou mettez à jour vos références en temps réel</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:w-auto">
+          <div class="relative">
+            <label for="search-input" class="sr-only">Rechercher par nom commun ou scientifique</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Nom commun ou scientifique..."
+              class="w-full rounded-xl border border-stone-300 bg-green-50 py-2 pl-9 pr-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+          </div>
+          <div>
+            <label for="filter-category" class="sr-only">Filtrer par catégorie</label>
+            <select
+              id="filter-category"
+              class="w-full rounded-xl border border-stone-300 bg-green-50 px-3 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+              <option value="all">Toutes les catégories</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sort-select" class="sr-only">Trier l'inventaire</label>
+            <select
+              id="sort-select"
+              class="w-full rounded-xl border border-stone-300 bg-green-50 px-3 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            >
+              <option value="name-asc">Nom (A → Z)</option>
+              <option value="name-desc">Nom (Z → A)</option>
+              <option value="price-asc">Prix (croissant)</option>
+              <option value="price-desc">Prix (décroissant)</option>
+              <option value="qty-asc">Quantité (croissant)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+          <div id="plants-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 my-10 ml-6">
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-olive-300 shadow-sm transition hover:shadow-md">
+
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
+            <img
+              src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80"
+              alt="Monstera Deliciosa"
+              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-emerald-800 backdrop-blur">
+              Plante d'intérieur
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-between p-5">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Monstera Deliciosa</h3>
+              <p class="text-xs italic text-slate-500">Monstera deliciosa</p>
+
+              <dl class="mt-4 space-y-2 border-t border-stone-100 pt-3 text-sm">
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-500">Exposition</dt>
+                  <dd class="font-medium text-slate-800">Mi-ombre</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-500">Quantité</dt>
+                  <dd class="font-semibold text-slate-900">18 unités</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-500">Prix unitaire</dt>
+                  <dd class="font-bold text-emerald-700">140,00 DH</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
+              <button
+                type="button"
+                class="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              >
+                Modifier
+              </button>
+              <button
+                type="button"
+                class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500"
+                aria-label="Supprimer Monstera Deliciosa"
+              >
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>
+<!-- icons  -->
+ <!-- <i class="fa-brands fa-pagelines"></i> -->
+  <!-- <i class="fa-brands fa-canadian-maple-leaf"></i> -->
+   <!-- <i class="fa-solid fa-leaf"></i> -->
+    <!-- <i class="fa-regular fa-leaf"></i> -->
+     <!-- <i class="fa-regular fa-seedling"></i> -->
