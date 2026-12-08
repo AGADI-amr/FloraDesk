@@ -21,3 +21,13 @@ else {
     return false;
 }
 }
+export async function myfetch(url) {
+  const response = await fetch(url);
+
+
+  if (!response.ok) {
+    throw new Error(`HTTP_ERROR:${response.status}`);
+  }
+
+  return await response.json();
+}
