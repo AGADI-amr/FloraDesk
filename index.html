@@ -20,24 +20,20 @@
     <script type="module" src="../js/main.js"></script>
 </head>
 <body class="bg-emerald-100 text-slate-800 selection:bg-emerald-100 selection:text-emerald-900">
-<header class="sticky top-0 z-30 border-b border-stone-200 bg-emerald-900/50 backdrop-blur flex justify-between items-center">
-   <!-- <header class="flex justify-between items-center mx-8 bg-olive-300 border-b border-stone-200"> -->
-    <div class="max-w-5x px-4 py-4 flex items-center justify-between">
+<header class="sticky top-0 z-30 border-b border-stone-200 bg-emerald-900/50 backdrop-blur flex items-center">
+    <div class="px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="text-2xl"></span>
+        <span class="text-2xl"><i class="fa-brands fa-canadian-maple-leaf"></i></span>
         <h1 class="text-xl font-bold text-emerald-50">FloraDesk</h1>
       </div>
     </div>
-    <div>
-        <nav class="flex justify-end items-center gap-4 text-emerald-50 mr-6">
-            <a href="#tableau-de-bord">tableau de bord</a>
-            <a href="#meteo">meteo</a>
-            <a href="#inventaire">inventaire</a>
-        </nav>
-    </div>
    </header>
+<p id="weather-loading" class="mt-4 hidden text-sm font-medium text-emerald-900">
+  <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+  Chargement de la météo...
+</p>
    <main>
-    <section aria-labelledby="weather-heading" id="meteo" class="rounded-2xl border border-stone-200 bg-emerald-600/40 p-5 shadow-sm mt-10">
+    <section aria-labelledby="weather-heading" id="meteo" class="rounded-2xl border border-stone-200 bg-emerald-600/40 p-5 shadow-sm mt-6">
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
@@ -52,7 +48,7 @@
       <input id="weather-city-input" type="text" placeholder="Saisir une ville..."
         class="w-full rounded-xl border border-stone-300 bg-emerald-50 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 sm:w-48">
       <button type="submit"
-        class="rounded-xl bg-emerald-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-900 focus:ring-offset-2">
+        class="rounded-xl bg-emerald-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-900">
         Actualiser
       </button>
     </form>
@@ -86,11 +82,11 @@
   </div>
 </section>
     <section aria-labelledby="kpi-heading" class="mt-10" id="tableau-de-bord">
-        <div class="grid grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <article class="rounded-2xl border border-stone-200 bg-emerald-600/40 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-sm font-medium text-slate-500">Références en stock</p>
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"></span>
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><i class="text-2xl fa-brands fa-pagelines"></i></span>
         </div>
         <p id="kpi-total-ref" class="mt-3 text-3xl font-bold text-emerald-900">__</p>
         <p class="mt-1 text-xs text-slate-500">Espèces distinctes répertoriées</p>
@@ -98,7 +94,7 @@
         <article class="rounded-2xl border border-stone-200 bg-emerald-600/30 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-sm font-medium text-slate-500">Quantité globale</p>
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700"></span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><i class="text2xl fa-solid fa-seedling"></i></span>
         </div>
         <p id="kpi-total-qte" class="mt-3 text-3xl font-bold text-emerald-900">__</p>
         <p class="mt-1 text-xs text-slate-500">Unités disponibles en pépinière</p>
@@ -106,7 +102,7 @@
         <article class="rounded-2xl border border-stone-200 bg-emerald-800/50 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-sm font-medium text-slate-500">Valeur financière totale</p>
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700"></span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><i class="text-2xl fa-solid fa-leaf"></i></span>
           </div>
           <p id="kpi-total-val" class="mt-3 text-3xl font-bold text-emerald-900">0000,00 DH</p>
           <p class="mt-1 text-xs text-slate-500">Valorisation actuelle du stock</p>
@@ -159,11 +155,11 @@
         </div>
       </div>
     </section>
-    <div id="plantes-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 my-10 ml-6">
+    <div id="plantes-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 my-10 ml-6">
     </div>
 </main>
 <div id="Modal-overlay" class="fixed flex inset-0 backdrop-blur-sm bg-black/50 z-50 items-center justify-center p-4 hidden">
-    <div id="modal-box" class="relative w-full max-w-lg bg-emerald-200 rounded-3xl border border-white/10 p-7 shadow-2xl shadow-black/60">
+    <div id="modal-box" class="w-full max-w-lg bg-emerald-200 rounded-3xl border border-white/10 p-7 shadow-2xl shadow-black/60">
 
         <p class="text-xs font-bold uppercase tracking-wider text-green-600">
             Mise à jour du plant
@@ -245,8 +241,23 @@
         <p id="form-err-msg"></p>
     </div>
 </div>
-<p id="err-msg" class="fixed bottom-6 right-6 z-60 text-gray-200 rounded-lg px-4 py-2 w-78 text-center bg-gradient-to-r from-fuchsia-500 via-pink-600 to-pink-400 font-semibold hidden">
+<p id="err-msg" class="fixed bottom-6 right-6 z-60 text-gray-200 rounded-lg px-4 py-2 w-78 text-center bg-red-400 font-semibold hidden">
 </p>
+<div id="confirm" class="flex fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+  <div class="w-full max-w-sm rounded-3xl bg-emerald-200 p-7 text-center shadow-2xl">
+    <p id="confirm-msg" class="text-lg font-semibold text-emerald-900">confirmer la suppression :</p>
+    <div class="mt-6 flex justify-center gap-3">
+      <button type="button" id="confirm-no"
+        class="rounded-2xl bg-[#1a1f2e] px-6 py-3 font-semibold text-slate-200 hover:bg-[#232a3d]">
+        Annuler
+      </button>
+      <button type="button" id="confirm-yes"
+        class="rounded-2xl bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700">
+        Supprimer
+      </button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
 <!-- icons  -->
