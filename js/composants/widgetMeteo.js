@@ -2,6 +2,8 @@ import { showErrorPopUP } from "../utils/utils.js";
 import { getCityCoordinates, getWeather } from "../services/meteo.js";
 const searchVille = document.querySelector("#weather-city-input")
 const formMeteo = document.querySelector("#weather-form")
+const btn = formMeteo.querySelector("button[type='submit']");
+const loading = document.querySelector("#weather-loading");
 let villeaRecherche = "";
 const CODES = {
   0:  { texte: "Ciel dégagé",            icone: "fa-sun" },
@@ -43,9 +45,11 @@ document.querySelector("#weather-desc").textContent = "Chargement..."
 document.querySelector("#weather-wind").textContent = `__ km/h`;
 document.querySelector("#weather-rain").textContent = `__ mm`;
 document.querySelector("#weather-icon").className = ``;
-document.querySelector("#conseil").textContent = "chargement..."
+document.querySelector("#conseil").textContent = "Conseil : chargement..."
 return;
     }
+btn.disabled = true;
+loading.classList.remove("hidden");
     try {
         const { latitude, longitude, name, country } = await getCityCoordinates(villeaRecherche);
         const weather = await getWeather(latitude,longitude); 
@@ -65,6 +69,9 @@ document.querySelector("#conseil").textContent =
     catch (err) {
     console.log(err)
     showErrorPopUP(err.message);
-    return ;
+    }
+    finally {
+        btn.disabled = false;
+        loading.classList.add("hidden");
     }
 }
