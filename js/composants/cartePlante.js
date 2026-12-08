@@ -33,7 +33,7 @@ function afficherInventaireVide() {
 function creerCartePlante(plante) {
   const article = document.createElement("article");
   article.className =
-    "group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-emerald-600/30 shadow-sm transition hover:shadow-md plante-carte";
+    "flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-emerald-600/30 shadow-sm hover:shadow-md plante-carte";
   article.dataset.id = plante.id;
 
   const prix = Number(plante.price).toLocaleString("fr-FR", {
@@ -46,10 +46,10 @@ function creerCartePlante(plante) {
       <img
         src="${plante.image}"
         alt="${plante.name}"
-        class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+        class="h-full w-full object-cover">
     </div>
 
-    <div class="flex flex-1 flex-col justify-between p-5">
+    <div class="flex flex-col justify-between p-5">
       <div>
         <h3 class="text-base font-bold text-slate-900">${plante.name}</h3>
         <p class="text-xs italic text-slate-500">${plante.scientificName}</p>
@@ -81,13 +81,13 @@ function creerCartePlante(plante) {
       <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
         <button
           type="button"
-          class="btn-modifier flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          class="btn-modifier flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"
         >
           Modifier
         </button>
         <button
           type="button"
-          class="btn-supprimer rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500"
+          class="btn-supprimer rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500"
           aria-label="Supprimer ${plante.name}"
         >
           Supprimer
@@ -101,13 +101,13 @@ return article;
 function creerCarteAjout() {
   const article = document.createElement("article");
   article.className =
-    "ajouter flex min-h-[320px] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md";
+    "ajouter flex min-h-[320px] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm hover:shadow-md";
 
   article.innerHTML = `
     <button
       type="button"
       id="btn-ajouter-plante"
-      class="flex flex-1 flex-col items-center justify-center gap-3 p-5 text-slate-500 transition hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-600"
+      class="flex flex-1 flex-col items-center justify-center gap-3 p-5 text-slate-500  hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600"
     >
       <i class="fa-solid fa-plus text-5xl" aria-hidden="true"></i>
       <p class="text-sm font-medium">Ajouter une nouvelle plante</p>
