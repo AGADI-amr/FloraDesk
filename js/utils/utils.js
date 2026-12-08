@@ -1,8 +1,8 @@
 export function showErrorPopUP(message) {
 const errMsg = document.querySelector("#err-msg");
-   errMsg.textContent = message;
+   errMsg.textContent = `Erreur : ${message}`;
    errMsg.classList.remove("hidden");
-   setTimeout(() => errMsg.classList.add("hidden"), 3000);
+   setTimeout(() => errMsg.classList.add("hidden"), 4000);
 }
 
 export function findplantByID(plantes,plantId) {
@@ -12,4 +12,12 @@ export function findplantByID(plantes,plantId) {
         }
     }
     return -1;
+}
+export function checkCritique(plant) {
+    if (plant.quantity < 5) {
+        return true ;
+    }
+else {
+    return false;
+}
 }

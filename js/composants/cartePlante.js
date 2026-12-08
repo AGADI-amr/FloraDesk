@@ -16,6 +16,16 @@ let editId = null;
 let search = searchInput.value;
 let filterBy = filterInput.value
 let sortBy = sortInput.value
+function afficherInventaireVide() {
+  InventaireContainer.innerHTML = `
+    <div class="col-span-full flex flex-col items-center justify-center gap-4 py-16 text-center">
+      <div class="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-600/30 text-emerald-800">
+        <i class="fa-solid fa-exclamation text-5xl" aria-hidden="true"></i>
+      </div>
+      <p class="text-lg font-semibold text-emerald-900">Aucune plante trouvée</p>
+    </div>
+  `;
+}
 function creerCartePlante(plante) {
   const article = document.createElement("article");
   article.className =
@@ -108,6 +118,7 @@ let listePlantes = filtrerPlantes(plantes,search,filterBy);
 console.log(listePlantes)
 listePlantes = trierPlantes(listePlantes,sortBy);
 InventaireContainer.innerHTML=""
+if (listePlantes.length > 0) {
 listePlantes.forEach(p => {
     const plantCard = creerCartePlante(p);
     if (checkCritique(p)) {
@@ -116,8 +127,12 @@ listePlantes.forEach(p => {
       quantite.classList.add("text-red-500")
     } 
     InventaireContainer.appendChild(plantCard);
-})
-
+}) 
+}
+else {
+ afficherInventaireVide()
+ return
+}
 const emptyCard = creerCarteAjout()
 emptyCard.addEventListener("click",(e) => { 
   editId=null;

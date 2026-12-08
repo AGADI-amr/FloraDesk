@@ -1,3 +1,4 @@
+
 export function trierPlantes(plantes,sortBy) {
 switch (sortBy) {
     case "name-asc":

@@ -7,7 +7,6 @@ export function calculerNtotalReferences(plantes) {
 }
 
 export function calculerQuantiteGlobal(plantes) {
-    console.log(plantes)
     const total = plantes.reduce((quantite,plant) => {
       return quantite + plant.quantity;
     } ,0)
@@ -19,12 +18,4 @@ const total = plantes.reduce((valeur,plant) => {
       return valeur +(plant.price * plant.quantity) ;
     } ,0)
 return total;
-}
-export function checkCritique(plant) {
-    if (plant.quantite < 5) {
-        return true ;
-    }
-else {
-    return false;
-}
 }
