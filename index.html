@@ -19,99 +19,105 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script type="module" src="../js/main.js"></script>
 </head>
-<body class="bg-olive-400 text-slate-800 selection:bg-emerald-100 selection:text-emerald-900">
-<header class="sticky top-0 z-30 border-b border-stone-200 bg-olive-300/95 backdrop-blur flex justify-between items-center">
-   <!-- <header class="flex justify-between items-center mx-8 bg-olive-300 border-b border-stone-200"> -->
-    <div class="max-w-5x px-4 py-4 flex items-center justify-between">
+<body class="bg-emerald-100 text-slate-800 selection:bg-emerald-100 selection:text-emerald-900">
+<header class="sticky top-0 z-30 border-b border-stone-200 bg-emerald-900/50 backdrop-blur flex items-center">
+    <div class="px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="text-2xl"></span>
-        <h1 class="text-xl font-bold text-emerald-800">FloraDesk</h1>
+        <span class="text-2xl"><i class="fa-brands fa-canadian-maple-leaf"></i></span>
+        <h1 class="text-xl font-bold text-emerald-50">FloraDesk</h1>
       </div>
     </div>
-    <div>
-        <nav class="flex justify-end items-center gap-4">
-            <a href="">tableau de bord</a>
-            <a href="">meteo</a>
-            <a href="">inventaire</a>
-        </nav>
-    </div>
    </header>
+<p id="weather-loading" class="mt-4 hidden text-sm font-medium text-emerald-900">
+  <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+  Chargement de la météo...
+</p>
    <main>
-    <section aria-labelledby="weather-heading" class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm mt-10">
-        <div>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-700"></span>
-            Météo en direct • Open-Meteo
-          </span>
-          <h2 id="weather-heading" class="mt-1 text-lg font-bold text-emerald-900">Conditions climatiques de la pépinière</h2>
-        </div>
-    <div class="grid grid-cols-3 gap-4">
-        <form id="weather-form" class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-
-            <div class="flex items-center gap-2">
-            <label for="weather-city-input" class="sr-only">Rechercher une autre ville</label>
-            <input
-              id="weather-city-input"
-              type="text"
-              placeholder="Saisir une ville..."
-              class="w-full rounded-xl border border-stone-300 bg-green-50 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 sm:w-48">
-            <button
-              type="submit"
-              class="rounded-xl bg-emerald-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-900 focus:ring-offset-2">Actualiser
-            </button>
-            </div>
-        </form>
-        <div class="flex items-center gap-3 bg-green-100 rounded-xl">
-        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-200 text-amber-500 shadow-sm">
-        </div>
-          <div>
-            <p id="weather-city-name" class="text-sm font-semibold text-slate-500">Casablanca, Maroc</p>
-            <p id="weather-temp" class="text-3xl font-bold tracking-tight text-emerald-900">__°C</p>
-          </div>
-        </div>
-          <div class="rounded-xl border border-stone-100 bg-olive-100 p-3.5">
-            <p class="text-xs font-medium text-slate-500">Vitesse du vent</p>
-            <p id="weather-wind" class="mt-1 text-lg font-bold text-emerald-800">__ km/h</p>
-          </div>
+    <section aria-labelledby="weather-heading" id="meteo" class="rounded-2xl border border-stone-200 bg-emerald-600/40 p-5 shadow-sm mt-6">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-700"></span>
+        Météo en direct - Open-Meteo
+      </span>
+      <h2 id="weather-heading" class="mt-1 text-lg font-bold text-emerald-900">Conditions climatiques de la pépinière</h2>
     </div>
-    </section>
-    <section aria-labelledby="kpi-heading" class="mt-10">
-        <div class="grid grid-cols-3 gap-4">
-        <article class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm">
+
+    <form id="weather-form" class="flex items-center gap-2">
+      <label for="weather-city-input" class="sr-only">Rechercher une ville</label>
+      <input id="weather-city-input" type="text" placeholder="Saisir une ville..."
+        class="w-full rounded-xl border border-stone-300 bg-emerald-50 px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 sm:w-48">
+      <button type="submit"
+        class="rounded-xl bg-emerald-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-900">
+        Actualiser
+      </button>
+    </form>
+  </div>
+
+  <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="flex items-center gap-3 rounded-xl bg-blue-100 p-3.5">
+      <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-200 text-amber-500 shadow-sm">
+        <i id="weather-icon" class="text-2xl" aria-hidden="true"></i>
+      </div>
+      <div>
+        <p id="weather-city-name" class="text-sm font-semibold text-slate-600">Casablanca, Maroc</p>
+        <p id="weather-temp" class="text-3xl font-bold tracking-tight text-emerald-900">__°C</p>
+        <p id="weather-desc" class="text-sm font-medium text-slate-600">Chargement...</p>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-stone-100 bg-emerald-100 p-3.5">
+      <p class="text-xs font-medium text-slate-500">Vitesse du vent</p>
+      <p id="weather-wind" class="mt-1 text-lg font-bold text-emerald-800">__ km/h</p>
+    </div>
+
+    <div class="rounded-xl border border-stone-100 bg-cyan-200/80 p-3.5">
+      <p class="text-xs font-medium text-slate-500">Précipitations</p>
+      <p id="weather-rain" class="mt-1 text-lg font-bold text-emerald-800">__ mm</p>
+    </div>
+
+    <div id="conseil" class="col-span-full rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm font-medium text-amber-800">
+      Conseil : chargement...
+    </div>
+  </div>
+</section>
+    <section aria-labelledby="kpi-heading" class="mt-10" id="tableau-de-bord">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <article class="rounded-2xl border border-stone-200 bg-emerald-600/40 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-sm font-medium text-slate-500">Références en stock</p>
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"></span>
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><i class="text-2xl fa-brands fa-pagelines"></i></span>
         </div>
-        <p id="kpi-total-refs" class="mt-3 text-3xl font-bold text-emerald-900">__</p>
+        <p id="kpi-total-ref" class="mt-3 text-3xl font-bold text-emerald-900">__</p>
         <p class="mt-1 text-xs text-slate-500">Espèces distinctes répertoriées</p>
         </article>
-        <article class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm">
+        <article class="rounded-2xl border border-stone-200 bg-emerald-600/30 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-sm font-medium text-slate-500">Quantité globale</p>
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700"></span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><i class="text2xl fa-solid fa-seedling"></i></span>
         </div>
-        <p id="kpi-total-qty" class="mt-3 text-3xl font-bold text-emerald-900">__</p>
+        <p id="kpi-total-qte" class="mt-3 text-3xl font-bold text-emerald-900">__</p>
         <p class="mt-1 text-xs text-slate-500">Unités disponibles en pépinière</p>
         </article>
-        <article class="rounded-2xl border border-stone-200 bg-olive-300 p-5 shadow-sm">
+        <article class="rounded-2xl border border-stone-200 bg-emerald-800/50 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-sm font-medium text-slate-500">Valeur financière totale</p>
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700"></span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><i class="text-2xl fa-solid fa-leaf"></i></span>
           </div>
-          <p id="kpi-total-value" class="mt-3 text-3xl font-bold text-emerald-900">0000,00 DH</p>
+          <p id="kpi-total-val" class="mt-3 text-3xl font-bold text-emerald-900">0000,00 DH</p>
           <p class="mt-1 text-xs text-slate-500">Valorisation actuelle du stock</p>
         </article>
         </div>
     </section>
-    <section aria-labelledby="inventory-heading" class="space-y-6 mt-10">
-      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-olive-300 p-4 shadow-sm lg:flex-row lg:items-center">
+    <section aria-labelledby="inventory-heading" class="space-y-6 mt-10" id="inventaire">
+      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-emerald-600/40 p-4 shadow-sm lg:flex-row lg:items-center">
         <div>
           <h2 id="inventory-heading" class="text-lg font-bold text-emerald-900">Inventaire des plantes</h2>
           <p class="text-xs text-slate-500">Recherchez, filtrez ou mettez à jour vos références en temps réel</p>
         </div>
 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:w-auto">
-          <div class="relative">
+          <div>
             <label for="search-input" class="sr-only">Rechercher par nom commun ou scientifique</label>
             <input
               id="search-input"
@@ -123,7 +129,7 @@
             <label for="filter-category" class="sr-only">Filtrer par catégorie</label>
             <select
               id="filter-category"
-              class="w-full rounded-xl border border-stone-300 bg-green-50 px-3 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+              class="w-full rounded-xl rix (croissant)border border-stone-300 bg-green-50 px-3 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
               <option value="all">Toutes les catégories</option>
               <option value="Plante d'intérieur">Plante d'intérieur</option>
               <option value="Aromatique">Aromatique</option>
@@ -137,7 +143,8 @@
             <select
               id="sort-select"
               class="w-full rounded-xl border border-stone-300 bg-green-50 px-3 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-            >
+              >
+              <option value="">sortBy</option>
               <option value="name-asc">Nom (A → Z)</option>
               <option value="name-desc">Nom (Z → A)</option>
               <option value="price-asc">Prix (croissant)</option>
@@ -148,60 +155,109 @@
         </div>
       </div>
     </section>
-          <div id="plants-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 my-10 ml-6">
-            <article class="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-olive-300 shadow-sm transition hover:shadow-md">
-
-          <div class="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
-            <img
-              src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80"
-              alt="Monstera Deliciosa"
-              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            />
-            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-emerald-800 backdrop-blur">
-              Plante d'intérieur
-            </span>
-          </div>
-
-          <div class="flex flex-1 flex-col justify-between p-5">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Monstera Deliciosa</h3>
-              <p class="text-xs italic text-slate-500">Monstera deliciosa</p>
-
-              <dl class="mt-4 space-y-2 border-t border-stone-100 pt-3 text-sm">
-                <div class="flex items-center justify-between">
-                  <dt class="text-slate-500">Exposition</dt>
-                  <dd class="font-medium text-slate-800">Mi-ombre</dd>
-                </div>
-                <div class="flex items-center justify-between">
-                  <dt class="text-slate-500">Quantité</dt>
-                  <dd class="font-semibold text-slate-900">18 unités</dd>
-                </div>
-                <div class="flex items-center justify-between">
-                  <dt class="text-slate-500">Prix unitaire</dt>
-                  <dd class="font-bold text-emerald-700">140,00 DH</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
-              <button
-                type="button"
-                class="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"
-              >
-                Modifier
-              </button>
-              <button
-                type="button"
-                class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500"
-                aria-label="Supprimer Monstera Deliciosa"
-              >
-                Supprimer
-              </button>
-            </div>
-          </div>
-        </article>
+    <div id="plantes-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 my-10 ml-6">
     </div>
 </main>
+<div id="Modal-overlay" class="fixed flex inset-0 backdrop-blur-sm bg-black/50 z-50 items-center justify-center p-4 hidden">
+    <div id="modal-box" class="w-full max-w-lg bg-emerald-200 rounded-3xl border border-white/10 p-7 shadow-2xl shadow-black/60">
+
+        <p class="text-xs font-bold uppercase tracking-wider text-green-600">
+            Mise à jour du plant
+        </p>
+
+        <h2 class="mt-1 pr-14 text-2xl font-bold text-emerald-800">
+            Ajouter ou Modifier la plante
+        </h2>
+        <form id="form-modal" class="mt-5">
+          <div class="form-group">
+          <label for="name-input">Nom</label>
+            <input
+              id="name-input"
+              type="text"
+              placeholder="Nom commun ou scientifique..."
+              class="w-full rounded-xl border border-stone-300 bg-green-50 px-2 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+              <label for="price-input">Prix</label>
+              <input
+                id="price-input"
+                type="text"
+                placeholder="Prix maximum..."
+                class="w-full rounded-xl border border-stone-300 bg-green-50 px-2 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+
+              <label for="quantity-input">Quantité</label>
+              <input
+                id="quantity-input"
+                type="text"
+                placeholder="Quantité minimum..."
+                class="w-full rounded-xl border border-stone-300 bg-green-50 px-2 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+              <label for="imgUrl">Image</label>
+              <input
+                id="imgUrl"
+                type="text"
+                placeholder="l'URL d'image..."
+                class="w-full rounded-xl border border-stone-300 bg-green-50 px-2 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+            </div>
+
+            <div class="form-group mt-4">
+              <label for="category-select" class="mb-2 text-sm">Categorie</label>
+            <select name="category-select" id="category-select"
+              class="w-full rounded-xl border border-stone-300 bg-green-50 px-2 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+              <option value="">Choisir une catégorie</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+            </select>
+
+            <label for="exposition-select" class="mb-2 text-sm">Exposition</label>
+            <select name="exposition-select" id="exposition-select"
+              class="w-full rounded-xl border border-stone-300 bg-green-50 px-2 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+              <option value="">Choisir une exposition</option>
+              <option value="Plein soleil">Plein soleil</option>
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Lumière indirecte">Lumière indirecte</option>
+            </select>
+
+            <label for="watering-select" class="mb-2 text-sm">Arrosage</label>
+            <select name="watering-select" id="watering-select"
+              class="w-full rounded-xl border border-stone-300 bg-green-50 px-2 py-2 text-sm font-medium text-slate-700 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20">
+              <option value="">Choisir un arrosage</option>
+              <option value="Faible">Faible</option>
+              <option value="Modéré">Modéré</option>
+              <option value="Fréquent">Fréquent</option>
+            </select>
+            </div>
+            <div class="flex justify-end gap-3 mt-8">
+                <button type="button" id="closeBtn"
+                    class="px-6 py-3 rounded-2xl bg-[#1a1f2e] text-slate-200 font-semibold hover:bg-[#232a3d] transition">
+                    Annuler
+                </button>
+
+                <button type="submit"
+                    class="px-6 py-3 rounded-2xl font-semibold text-white bg-emerald-900 from-cyan-400 to-pink-500 shadow-lg shadow-pink-500/20 hover:brightness-110 ">Enregistrer
+                </button>
+            </div>
+
+        </form>
+        <p id="form-err-msg"></p>
+    </div>
+</div>
+<p id="err-msg" class="fixed bottom-6 right-6 z-60 text-gray-200 rounded-lg px-4 py-2 w-78 text-center bg-red-400 font-semibold hidden">
+</p>
+<div id="confirm" class="flex fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+  <div class="w-full max-w-sm rounded-3xl bg-emerald-200 p-7 text-center shadow-2xl">
+    <p id="confirm-msg" class="text-lg font-semibold text-emerald-900">confirmer la suppression :</p>
+    <div class="mt-6 flex justify-center gap-3">
+      <button type="button" id="confirm-no"
+        class="rounded-2xl bg-[#1a1f2e] px-6 py-3 font-semibold text-slate-200 hover:bg-[#232a3d]">
+        Annuler
+      </button>
+      <button type="button" id="confirm-yes"
+        class="rounded-2xl bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700">
+        Supprimer
+      </button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
 <!-- icons  -->

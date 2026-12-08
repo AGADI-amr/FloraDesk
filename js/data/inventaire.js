@@ -1,14 +1,13 @@
 export async function getPlantes() {
 try {
-const res = await fetch("./data/inventaire.js") ;
+const res = await fetch("../../data/plants.json") ;
 if (!res.ok) {
-throw new Error("Erreur du serveur : " + response.status)
+throw new Error("Erreur du serveur : " + res.status)
 }
 const data = await res.json()
-const plantes = data.plantes
-return plantes 
+return data.plants
 } 
 catch (err) {
-console.error(err)
+    console.log(err)
 }
 }
