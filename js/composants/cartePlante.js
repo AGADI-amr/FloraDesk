@@ -11,6 +11,10 @@ const searchInput = document.querySelector("#search-input")
 const filterInput = document.querySelector("#filter-category")
 const sortInput =document.querySelector("#sort-select")
 const InventaireContainer = document.querySelector("#plantes-grid")
+const confirmPopUp = document.querySelector("#confirm");
+const yes = document.querySelector("#confirm-yes");
+const no = document.querySelector("#confirm-no");
+let deleteId = null; 
 let plantes = []
 let editId = null;
 let search = searchInput.value;
@@ -144,8 +148,8 @@ InventaireContainer.appendChild(emptyCard)
 InventaireContainer.addEventListener("click", (e)=> {
       if (e.target.classList.contains("btn-supprimer")) {
         const carte = e.target.closest(".plante-carte")
-      if (!confirm("Voulez-vous vraiment supprimer cette plante ?")) return;
-       plantes = supprimer(plantes,carte.dataset.id);
+    deleteId = carte.dataset.id;
+    confirmPopUp.classList.remove("hidden");
       }
       else if (e.target.classList.contains("btn-modifier")) {
         const carte = e.target.closest(".plante-carte")
@@ -163,7 +167,17 @@ InventaireContainer.addEventListener("click", (e)=> {
       }
       afficherPlantes(plantes)
     })
+yes.addEventListener("click", () => {
+  plantes = supprimer(plantes, deleteId);
+  deleteId = null;
+  confirmPopUp.classList.add("hidden");
+  afficherPlantes(plantes);
+});
 
+no.addEventListener("click", () => {
+  deleteId = null;
+  confirmPopUp.classList.add("hidden");
+});
 form.addEventListener('submit',(e) => {
 e.preventDefault();
 const data = recupererFormulaire();
