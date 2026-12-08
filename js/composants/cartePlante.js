@@ -109,14 +109,11 @@ function creerCarteAjout() {
       id="btn-ajouter-plante"
       class="flex flex-1 flex-col items-center justify-center gap-3 p-5 text-slate-500  hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600"
     >
-      <i class="fa-solid fa-
-}
-function creerCartePlante(plantplus text-5xl" aria-hidden="true"></i>
+      <i class="fa-solid fa-plus text-5xl" aria-hidden="true"></i>
       <p class="text-sm font-medium">Ajouter une nouvelle plante</p>
     </button>
   `;
-
-  return article;
+    return article;
 }
 export function afficherPlantes(plants) {
 plantes = plants;
